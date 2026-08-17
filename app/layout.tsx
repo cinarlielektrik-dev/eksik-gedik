@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import { CartProvider } from "./context/CartContext";
+
+export const metadata: Metadata = {
+  title: "Eksik Gedik",
+  description: "Evinde eksik ne varsa, bizde var.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="tr">
+      <body>
+        <CartProvider>{children}</CartProvider>
+      </body>
+    </html>
+  );
+}
