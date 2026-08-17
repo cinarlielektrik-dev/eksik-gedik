@@ -7,12 +7,12 @@ import { products } from "@/lib/products";
 import { useCart } from "./context/CartContext";
 
 const categories = [
-  { icon: "♥", name: "Cinsel Sağlık" },
-  { icon: "♡", name: "Kadın Fantezi Giyim" },
-  { icon: "✦", name: "Çift Ürünleri" },
-  { icon: "◆", name: "Erkek Ürünleri" },
-  { icon: "✿", name: "Masaj & Bakım" },
-  { icon: "✧", name: "Aksesuarlar" },
+  { icon: "💗", name: "Cinsel Sağlık" },
+  { icon: "🖤", name: "Kadın Fantezi Giyim" },
+  { icon: "💫", name: "Çift Ürünleri" },
+  { icon: "🔥", name: "Erkek Ürünleri" },
+  { icon: "🌹", name: "Masaj & Bakım" },
+  { icon: "✨", name: "Aksesuarlar" },
 ];
 
 export default function HomePage() {
@@ -57,6 +57,9 @@ export default function HomePage() {
         product.name.toLocaleLowerCase("tr-TR").includes(searchText) ||
         product.description
           .toLocaleLowerCase("tr-TR")
+          .includes(searchText) ||
+        product.category
+          .toLocaleLowerCase("tr-TR")
           .includes(searchText);
 
       return matchesCategory && matchesSearch;
@@ -70,34 +73,45 @@ export default function HomePage() {
     }).format(price);
   };
 
+  const resetFilters = () => {
+    setSearch("");
+    setSelectedCategory("Tümü");
+  };
+
   return (
-    <main className="min-h-screen bg-[#09090d] text-white">
-      {/* TOP BAR */}
+    <main className="min-h-screen bg-[#0b0b0f] text-white">
+      {/* AGE BAR */}
       <div className="border-b border-fuchsia-500/20 bg-black px-4 py-2 text-center text-xs text-gray-400">
         <span className="font-bold text-fuchsia-400">18+</span>{" "}
         Yetişkinlere özel ürünler • Gizli paketleme • Güvenli alışveriş
       </div>
 
       {/* HEADER */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#09090d]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0b0b0f]/95 backdrop-blur-xl">
         <div className="mx-auto max-w-7xl px-4">
-          <div className="flex items-center gap-4 py-4">
+          <div className="flex items-center gap-4 py-3">
             {/* LOGO */}
-            <Link href="/" className="shrink-0">
+            <Link
+              href="/"
+              className="group flex shrink-0 items-center"
+              aria-label="Eksik Gedik Ana Sayfa"
+            >
               <Image
-                src="/logo.png.png"
+                src="/logo.png"
                 alt="Eksik Gedik"
-                width={210}
-                height={70}
+                width={220}
+                height={80}
                 priority
-                className="h-12 w-auto object-contain"
+                className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
 
             {/* SEARCH */}
             <div className="hidden flex-1 md:block">
-              <div className="mx-auto flex max-w-2xl items-center rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3 transition focus-within:border-fuchsia-500/50">
-                <span className="mr-3 text-lg text-fuchsia-400">⌕</span>
+              <div className="mx-auto flex max-w-2xl items-center rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 transition focus-within:border-fuchsia-500/50 focus-within:bg-white/[0.08]">
+                <span className="mr-3 text-lg text-fuchsia-400">
+                  🔎
+                </span>
 
                 <input
                   type="text"
@@ -109,28 +123,28 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* ACCOUNT / CART */}
+            {/* ACCOUNT + CART */}
             <div className="ml-auto flex items-center gap-2">
               {loggedIn ? (
                 <Link
                   href="/hesabim"
                   className="hidden rounded-xl border border-white/10 px-4 py-3 text-sm font-bold transition hover:border-fuchsia-500/40 hover:bg-white/5 sm:block"
                 >
-                  ♙ {userName || "Hesabım"}
+                  👤 {userName || "Hesabım"}
                 </Link>
               ) : (
                 <Link
                   href="/giris"
                   className="rounded-xl border border-white/10 px-4 py-3 text-sm font-bold transition hover:border-fuchsia-500/40 hover:bg-white/5"
                 >
-                  <span>♙</span>{" "}
+                  <span>🔐</span>{" "}
                   <span className="hidden sm:inline">Giriş Yap</span>
                 </Link>
               )}
 
               <Link
                 href="/sepet"
-                className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 px-4 py-3 text-sm font-black shadow-lg shadow-fuchsia-900/20 transition hover:from-fuchsia-500 hover:to-purple-600"
+                className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 px-4 py-3 text-sm font-black text-white shadow-lg shadow-fuchsia-700/20 transition hover:from-fuchsia-500 hover:to-purple-600"
               >
                 🛒{" "}
                 <span className="hidden sm:inline">Sepet</span>{" "}
@@ -141,8 +155,8 @@ export default function HomePage() {
 
           {/* MOBILE SEARCH */}
           <div className="pb-4 md:hidden">
-            <div className="flex items-center rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3">
-              <span className="mr-3 text-fuchsia-400">⌕</span>
+            <div className="flex items-center rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3">
+              <span className="mr-3 text-fuchsia-400">🔎</span>
 
               <input
                 type="text"
@@ -157,7 +171,7 @@ export default function HomePage() {
       </header>
 
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#190b1d] via-[#0d0b12] to-[#08080b]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#170b18] via-[#0d0b12] to-[#08080b]">
         <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-fuchsia-600/20 blur-3xl" />
         <div className="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-purple-700/20 blur-3xl" />
 
@@ -187,7 +201,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#urunler"
-                className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 px-7 py-4 font-black shadow-xl shadow-fuchsia-900/30 transition hover:from-fuchsia-500 hover:to-purple-600"
+                className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 px-7 py-4 font-black text-white shadow-xl shadow-fuchsia-900/30 transition hover:from-fuchsia-500 hover:to-purple-600"
               >
                 Koleksiyonu Keşfet →
               </a>
@@ -195,7 +209,7 @@ export default function HomePage() {
               {!loggedIn && (
                 <Link
                   href="/kayit"
-                  className="rounded-xl border border-white/15 bg-white/5 px-7 py-4 font-bold transition hover:border-fuchsia-500/40 hover:bg-white/10"
+                  className="rounded-xl border border-white/15 bg-white/5 px-7 py-4 font-bold text-white transition hover:border-fuchsia-500/40 hover:bg-white/10"
                 >
                   Ücretsiz Üye Ol
                 </Link>
@@ -205,28 +219,28 @@ export default function HomePage() {
             {/* TRUST */}
             <div className="mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                <div className="text-xl">▣</div>
+                <div className="text-xl">📦</div>
                 <p className="mt-2 text-xs font-bold text-gray-300">
                   Gizli Paketleme
                 </p>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                <div className="text-xl">♢</div>
+                <div className="text-xl">🔒</div>
                 <p className="mt-2 text-xs font-bold text-gray-300">
                   Güvenli Ödeme
                 </p>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                <div className="text-xl">→</div>
+                <div className="text-xl">🚚</div>
                 <p className="mt-2 text-xs font-bold text-gray-300">
                   Hızlı Kargo
                 </p>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                <div className="text-xl">♥</div>
+                <div className="text-xl">🖤</div>
                 <p className="mt-2 text-xs font-bold text-gray-300">
                   Mahremiyet
                 </p>
@@ -281,7 +295,10 @@ export default function HomePage() {
       </section>
 
       {/* PRODUCTS */}
-      <section id="urunler" className="mx-auto max-w-7xl px-4 py-12">
+      <section
+        id="urunler"
+        className="mx-auto max-w-7xl px-4 py-12"
+      >
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-fuchsia-500">
@@ -309,20 +326,17 @@ export default function HomePage() {
             <div className="text-5xl">♡</div>
 
             <h3 className="mt-5 text-xl font-black">
-              Bu kategoride henüz ürün yok
+              Aradığın ürün bulunamadı
             </h3>
 
             <p className="mt-2 text-gray-500">
-              Yakında yeni ürünler eklenecek.
+              Arama kriterlerini veya kategori seçimini değiştirebilirsin.
             </p>
 
             <button
               type="button"
-              onClick={() => {
-                setSearch("");
-                setSelectedCategory("Tümü");
-              }}
-              className="mt-6 rounded-xl bg-fuchsia-600 px-6 py-3 font-bold transition hover:bg-fuchsia-500"
+              onClick={resetFilters}
+              className="mt-6 rounded-xl bg-fuchsia-600 px-6 py-3 font-bold text-white transition hover:bg-fuchsia-500"
             >
               Tüm Ürünleri Gör
             </button>
@@ -332,17 +346,17 @@ export default function HomePage() {
             {filteredProducts.map((product) => (
               <div
                 key={product.id}
-                className="group overflow-hidden rounded-3xl border border-white/10 bg-[#121218] shadow-xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-fuchsia-500/30"
+                className="group overflow-hidden rounded-3xl border border-white/10 bg-[#121218] shadow-xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-fuchsia-500/30 hover:shadow-fuchsia-950/20"
               >
                 {/* PRODUCT IMAGE */}
                 <Link
                   href={`/products/${product.id}`}
                   className="block"
                 >
-                  <div className="relative flex h-64 items-center justify-center overflow-hidden bg-gradient-to-br from-[#19131c] to-[#0d0d12] text-8xl">
+                  <div className="relative flex h-64 items-center justify-center overflow-hidden bg-gradient-to-br from-[#19131c] to-[#0d0d12]">
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
 
-                    <span className="relative transition duration-300 group-hover:scale-110">
+                    <span className="relative text-8xl transition duration-300 group-hover:scale-110">
                       {product.emoji}
                     </span>
 
@@ -371,7 +385,7 @@ export default function HomePage() {
 
                   <div className="mt-6 flex items-end justify-between gap-3">
                     <div>
-                      {product.oldPrice !== undefined && (
+                      {product.oldPrice && (
                         <p className="text-sm text-gray-600 line-through">
                           {formatPrice(product.oldPrice)} TL
                         </p>
@@ -392,7 +406,7 @@ export default function HomePage() {
                           emoji: product.emoji,
                         })
                       }
-                      className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 px-4 py-3 text-sm font-black transition hover:from-fuchsia-500 hover:to-purple-600"
+                      className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 px-4 py-3 text-sm font-black text-white transition hover:from-fuchsia-500 hover:to-purple-600"
                     >
                       + Sepete Ekle
                     </button>
@@ -416,7 +430,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-10">
           <div className="grid gap-5 md:grid-cols-3">
             <div>
-              <div className="text-3xl">▣</div>
+              <div className="text-3xl">📦</div>
 
               <h3 className="mt-3 font-black">
                 Gizli Paketleme
@@ -428,7 +442,7 @@ export default function HomePage() {
             </div>
 
             <div>
-              <div className="text-3xl">♢</div>
+              <div className="text-3xl">🔒</div>
 
               <h3 className="mt-3 font-black">
                 Güvenli Alışveriş
@@ -440,7 +454,7 @@ export default function HomePage() {
             </div>
 
             <div>
-              <div className="text-3xl">♥</div>
+              <div className="text-3xl">💗</div>
 
               <h3 className="mt-3 font-black">
                 Kendin Ol
@@ -459,7 +473,7 @@ export default function HomePage() {
         <div className="fixed bottom-4 left-4 right-4 z-40 sm:left-auto sm:right-6 sm:w-96">
           <Link
             href="/sepet"
-            className="flex items-center justify-between rounded-2xl border border-fuchsia-500/20 bg-[#17131b]/95 px-5 py-4 shadow-2xl shadow-black/50 backdrop-blur transition hover:border-fuchsia-500/40"
+            className="flex items-center justify-between rounded-2xl border border-fuchsia-500/20 bg-[#17131b]/95 px-5 py-4 text-white shadow-2xl shadow-black/50 backdrop-blur transition hover:border-fuchsia-500/40"
           >
             <div>
               <p className="text-sm text-gray-500">
@@ -485,17 +499,21 @@ export default function HomePage() {
       )}
 
       {/* FOOTER */}
-      <footer className="border-t border-white/10 bg-black px-4 py-12">
+      <footer className="border-t border-white/10 bg-black px-4 py-12 text-white">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-10 md:grid-cols-4">
             {/* BRAND */}
             <div className="md:col-span-2">
-              <Link href="/" className="inline-block">
+              <Link
+                href="/"
+                className="inline-block"
+                aria-label="Eksik Gedik Ana Sayfa"
+              >
                 <Image
-                  src="/logo.png.png"
+                  src="/logo.png"
                   alt="Eksik Gedik"
-                  width={210}
-                  height={70}
+                  width={220}
+                  height={80}
                   className="h-12 w-auto object-contain"
                 />
               </Link>
@@ -563,16 +581,20 @@ export default function HomePage() {
               </h3>
 
               <div className="mt-4 space-y-3 text-sm text-gray-500">
-                {categories.slice(0, 5).map((category) => (
+                {categories.map((category) => (
                   <button
                     key={category.name}
                     type="button"
                     onClick={() => {
                       setSelectedCategory(category.name);
-                      window.scrollTo({
-                        top: 0,
-                        behavior: "smooth",
-                      });
+
+                      window.setTimeout(() => {
+                        document
+                          .getElementById("urunler")
+                          ?.scrollIntoView({
+                            behavior: "smooth",
+                          });
+                      }, 50);
                     }}
                     className="block text-left transition hover:text-fuchsia-400"
                   >
