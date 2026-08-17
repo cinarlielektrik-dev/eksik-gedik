@@ -1,41 +1,31 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { products } from "@/lib/products";
 import { useCart } from "./context/CartContext";
 
 const categories = [
-  { icon: "💗", name: "Cinsel Sağlık" },
-  { icon: "🖤", name: "Kadın Fantezi Giyim" },
-  { icon: "💫", name: "Çift Ürünleri" },
-  { icon: "🔥", name: "Erkek Ürünleri" },
-  { icon: "🌹", name: "Masaj & Bakım" },
-  { icon: "✨", name: "Aksesuarlar" },
+  { icon: "♥", name: "Cinsel Sağlık" },
+  { icon: "♡", name: "Kadın Fantezi Giyim" },
+  { icon: "✦", name: "Çift Ürünleri" },
+  { icon: "◆", name: "Erkek Ürünleri" },
+  { icon: "✿", name: "Masaj & Bakım" },
+  { icon: "✧", name: "Aksesuarlar" },
 ];
 
 export default function HomePage() {
-  const {
-    addToCart,
-    totalItems,
-    totalPrice,
-  } = useCart();
+  const { addToCart, totalItems, totalPrice } = useCart();
 
   const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] =
-    useState("Tümü");
-
+  const [selectedCategory, setSelectedCategory] = useState("Tümü");
   const [loggedIn, setLoggedIn] = useState(false);
   const [userName, setUserName] = useState("");
 
   useEffect(() => {
-    const loginState = localStorage.getItem(
-      "eksikgedik_logged_in"
-    );
-
-    const savedUser = localStorage.getItem(
-      "eksikgedik_user"
-    );
+    const loginState = localStorage.getItem("eksikgedik_logged_in");
+    const savedUser = localStorage.getItem("eksikgedik_user");
 
     if (loginState === "true") {
       setLoggedIn(true);
@@ -55,20 +45,16 @@ export default function HomePage() {
   }, []);
 
   const filteredProducts = useMemo(() => {
+    const searchText = search.trim().toLocaleLowerCase("tr-TR");
+
     return products.filter((product) => {
       const matchesCategory =
         selectedCategory === "Tümü" ||
         product.category === selectedCategory;
 
-      const searchText = search
-        .trim()
-        .toLocaleLowerCase("tr-TR");
-
       const matchesSearch =
         searchText === "" ||
-        product.name
-          .toLocaleLowerCase("tr-TR")
-          .includes(searchText) ||
+        product.name.toLocaleLowerCase("tr-TR").includes(searchText) ||
         product.description
           .toLocaleLowerCase("tr-TR")
           .includes(searchText);
@@ -78,98 +64,76 @@ export default function HomePage() {
   }, [search, selectedCategory]);
 
   const formatPrice = (price: number) => {
-    return price.toFixed(2).replace(".", ",");
+    return new Intl.NumberFormat("tr-TR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(price);
   };
 
   return (
-    <main className="min-h-screen bg-[#0b0b0f] text-white">
-      {/* AGE / PRIVACY BAR */}
+    <main className="min-h-screen bg-[#09090d] text-white">
+      {/* TOP BAR */}
       <div className="border-b border-fuchsia-500/20 bg-black px-4 py-2 text-center text-xs text-gray-400">
-        <span className="font-bold text-fuchsia-400">
-          18+
-        </span>{" "}
-        Yetişkinlere özel ürünler • Gizli paketleme •
-        Güvenli alışveriş
+        <span className="font-bold text-fuchsia-400">18+</span>{" "}
+        Yetişkinlere özel ürünler • Gizli paketleme • Güvenli alışveriş
       </div>
 
       {/* HEADER */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0b0b0f]/95 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#09090d]/95 backdrop-blur-xl">
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex items-center gap-4 py-4">
             {/* LOGO */}
-            <Link
-              href="/"
-              className="group shrink-0"
-            >
-              <div className="flex items-center gap-2">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-purple-700 text-xl shadow-lg shadow-fuchsia-500/20">
-                  ♥
-                </div>
-
-                <div>
-                  <h1 className="text-xl font-black tracking-tight sm:text-2xl">
-                    EKSİK{" "}
-                    <span className="text-fuchsia-500">
-                      GEDİK
-                    </span>
-                  </h1>
-
-                  <p className="hidden text-[10px] uppercase tracking-[0.22em] text-gray-500 sm:block">
-                    Yetişkin Yaşam Mağazası
-                  </p>
-                </div>
-              </div>
+            <Link href="/" className="shrink-0">
+              <Image
+                src="/logo.png.png"
+                alt="Eksik Gedik"
+                width={210}
+                height={70}
+                priority
+                className="h-12 w-auto object-contain"
+              />
             </Link>
 
             {/* SEARCH */}
             <div className="hidden flex-1 md:block">
-              <div className="mx-auto flex max-w-2xl items-center rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 transition focus-within:border-fuchsia-500/50 focus-within:bg-white/[0.08]">
-                <span className="mr-3 text-lg text-fuchsia-400">
-                  🔎
-                </span>
+              <div className="mx-auto flex max-w-2xl items-center rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3 transition focus-within:border-fuchsia-500/50">
+                <span className="mr-3 text-lg text-fuchsia-400">⌕</span>
 
                 <input
                   type="text"
                   value={search}
-                  onChange={(e) =>
-                    setSearch(e.target.value)
-                  }
+                  onChange={(event) => setSearch(event.target.value)}
                   placeholder="Ürün, kategori veya marka ara..."
                   className="w-full bg-transparent text-sm text-white outline-none placeholder:text-gray-500"
                 />
               </div>
             </div>
 
-            {/* ACCOUNT + CART */}
+            {/* ACCOUNT / CART */}
             <div className="ml-auto flex items-center gap-2">
               {loggedIn ? (
                 <Link
                   href="/hesabim"
                   className="hidden rounded-xl border border-white/10 px-4 py-3 text-sm font-bold transition hover:border-fuchsia-500/40 hover:bg-white/5 sm:block"
                 >
-                  👤{" "}
-                  {userName || "Hesabım"}
+                  ♙ {userName || "Hesabım"}
                 </Link>
               ) : (
                 <Link
                   href="/giris"
                   className="rounded-xl border border-white/10 px-4 py-3 text-sm font-bold transition hover:border-fuchsia-500/40 hover:bg-white/5"
                 >
-                  <span>🔐</span>{" "}
-                  <span className="hidden sm:inline">
-                    Giriş Yap
-                  </span>
+                  <span>♙</span>{" "}
+                  <span className="hidden sm:inline">Giriş Yap</span>
                 </Link>
               )}
 
               <Link
                 href="/sepet"
-                className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 px-4 py-3 text-sm font-black text-white shadow-lg shadow-fuchsia-700/20 transition hover:from-fuchsia-500 hover:to-purple-600"
+                className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 px-4 py-3 text-sm font-black shadow-lg shadow-fuchsia-900/20 transition hover:from-fuchsia-500 hover:to-purple-600"
               >
                 🛒{" "}
-                <span className="hidden sm:inline">
-                  Sepet
-                </span>{" "}
+                <span className="hidden sm:inline">Sepet</span>{" "}
                 ({totalItems})
               </Link>
             </div>
@@ -177,17 +141,13 @@ export default function HomePage() {
 
           {/* MOBILE SEARCH */}
           <div className="pb-4 md:hidden">
-            <div className="flex items-center rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3">
-              <span className="mr-3 text-fuchsia-400">
-                🔎
-              </span>
+            <div className="flex items-center rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3">
+              <span className="mr-3 text-fuchsia-400">⌕</span>
 
               <input
                 type="text"
                 value={search}
-                onChange={(e) =>
-                  setSearch(e.target.value)
-                }
+                onChange={(event) => setSearch(event.target.value)}
                 placeholder="Ürün ara..."
                 className="w-full bg-transparent text-sm text-white outline-none placeholder:text-gray-500"
               />
@@ -197,7 +157,7 @@ export default function HomePage() {
       </header>
 
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#170b18] via-[#0d0b12] to-[#08080b]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#190b1d] via-[#0d0b12] to-[#08080b]">
         <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-fuchsia-600/20 blur-3xl" />
         <div className="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-purple-700/20 blur-3xl" />
 
@@ -219,16 +179,15 @@ export default function HomePage() {
             </h2>
 
             <p className="mt-6 max-w-2xl text-base leading-7 text-gray-400 sm:text-lg">
-              Yetişkin yaşamına özel seçilmiş ürünler,
-              fantezi giyim ve kişisel bakım ürünleri.
-              Güvenli alışveriş, gizli paketleme ve
+              Yetişkin yaşamına özel seçilmiş ürünler, fantezi giyim ve
+              kişisel bakım ürünleri. Güvenli alışveriş, gizli paketleme ve
               mahremiyet odaklı hizmet.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#urunler"
-                className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 px-7 py-4 font-black text-white shadow-xl shadow-fuchsia-900/30 transition hover:from-fuchsia-500 hover:to-purple-600"
+                className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 px-7 py-4 font-black shadow-xl shadow-fuchsia-900/30 transition hover:from-fuchsia-500 hover:to-purple-600"
               >
                 Koleksiyonu Keşfet →
               </a>
@@ -236,7 +195,7 @@ export default function HomePage() {
               {!loggedIn && (
                 <Link
                   href="/kayit"
-                  className="rounded-xl border border-white/15 bg-white/5 px-7 py-4 font-bold text-white transition hover:border-fuchsia-500/40 hover:bg-white/10"
+                  className="rounded-xl border border-white/15 bg-white/5 px-7 py-4 font-bold transition hover:border-fuchsia-500/40 hover:bg-white/10"
                 >
                   Ücretsiz Üye Ol
                 </Link>
@@ -246,28 +205,28 @@ export default function HomePage() {
             {/* TRUST */}
             <div className="mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                <div className="text-xl">📦</div>
+                <div className="text-xl">▣</div>
                 <p className="mt-2 text-xs font-bold text-gray-300">
                   Gizli Paketleme
                 </p>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                <div className="text-xl">🔒</div>
+                <div className="text-xl">♢</div>
                 <p className="mt-2 text-xs font-bold text-gray-300">
                   Güvenli Ödeme
                 </p>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                <div className="text-xl">🚚</div>
+                <div className="text-xl">→</div>
                 <p className="mt-2 text-xs font-bold text-gray-300">
                   Hızlı Kargo
                 </p>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                <div className="text-xl">🖤</div>
+                <div className="text-xl">♥</div>
                 <p className="mt-2 text-xs font-bold text-gray-300">
                   Mahremiyet
                 </p>
@@ -280,24 +239,20 @@ export default function HomePage() {
       {/* CATEGORIES */}
       <section className="border-b border-white/10 bg-[#0f0f14]">
         <div className="mx-auto max-w-7xl px-4 py-6">
-          <div className="mb-4 flex items-center justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-fuchsia-500">
-                Kategoriler
-              </p>
+          <div className="mb-4">
+            <p className="text-xs font-bold uppercase tracking-widest text-fuchsia-500">
+              Kategoriler
+            </p>
 
-              <h3 className="mt-1 text-xl font-black">
-                Sana özel keşfet
-              </h3>
-            </div>
+            <h3 className="mt-1 text-xl font-black">
+              Sana özel keşfet
+            </h3>
           </div>
 
           <div className="flex gap-3 overflow-x-auto pb-2">
             <button
               type="button"
-              onClick={() =>
-                setSelectedCategory("Tümü")
-              }
+              onClick={() => setSelectedCategory("Tümü")}
               className={`shrink-0 rounded-2xl border px-5 py-3 text-sm font-bold transition ${
                 selectedCategory === "Tümü"
                   ? "border-fuchsia-500 bg-fuchsia-600 text-white shadow-lg shadow-fuchsia-900/20"
@@ -311,17 +266,14 @@ export default function HomePage() {
               <button
                 key={category.name}
                 type="button"
-                onClick={() =>
-                  setSelectedCategory(category.name)
-                }
+                onClick={() => setSelectedCategory(category.name)}
                 className={`shrink-0 rounded-2xl border px-5 py-3 text-sm font-bold transition ${
                   selectedCategory === category.name
                     ? "border-fuchsia-500 bg-fuchsia-600 text-white shadow-lg shadow-fuchsia-900/20"
                     : "border-white/10 bg-white/[0.04] text-gray-300 hover:border-fuchsia-500/30 hover:bg-white/[0.08]"
                 }`}
               >
-                {category.icon}{" "}
-                {category.name}
+                {category.icon} {category.name}
               </button>
             ))}
           </div>
@@ -329,10 +281,7 @@ export default function HomePage() {
       </section>
 
       {/* PRODUCTS */}
-      <section
-        id="urunler"
-        className="mx-auto max-w-7xl px-4 py-12"
-      >
+      <section id="urunler" className="mx-auto max-w-7xl px-4 py-12">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-fuchsia-500">
@@ -373,7 +322,7 @@ export default function HomePage() {
                 setSearch("");
                 setSelectedCategory("Tümü");
               }}
-              className="mt-6 rounded-xl bg-fuchsia-600 px-6 py-3 font-bold text-white transition hover:bg-fuchsia-500"
+              className="mt-6 rounded-xl bg-fuchsia-600 px-6 py-3 font-bold transition hover:bg-fuchsia-500"
             >
               Tüm Ürünleri Gör
             </button>
@@ -383,14 +332,14 @@ export default function HomePage() {
             {filteredProducts.map((product) => (
               <div
                 key={product.id}
-                className="group overflow-hidden rounded-3xl border border-white/10 bg-[#121218] shadow-xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-fuchsia-500/30 hover:shadow-fuchsia-950/20"
+                className="group overflow-hidden rounded-3xl border border-white/10 bg-[#121218] shadow-xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-fuchsia-500/30"
               >
                 {/* PRODUCT IMAGE */}
                 <Link
                   href={`/products/${product.id}`}
                   className="block"
                 >
-                  <div className="relative flex h-64 items-center justify-center overflow-hidden bg-gradient-to-br from-[#19131c] to-[#0d0d12] text-8xl transition group-hover:scale-[1.01]">
+                  <div className="relative flex h-64 items-center justify-center overflow-hidden bg-gradient-to-br from-[#19131c] to-[#0d0d12] text-8xl">
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
 
                     <span className="relative transition duration-300 group-hover:scale-110">
@@ -422,20 +371,14 @@ export default function HomePage() {
 
                   <div className="mt-6 flex items-end justify-between gap-3">
                     <div>
-                      {product.oldPrice && (
+                      {product.oldPrice !== undefined && (
                         <p className="text-sm text-gray-600 line-through">
-                          {formatPrice(
-                            product.oldPrice
-                          )}{" "}
-                          TL
+                          {formatPrice(product.oldPrice)} TL
                         </p>
                       )}
 
                       <p className="text-2xl font-black text-fuchsia-400">
-                        {formatPrice(
-                          product.price
-                        )}{" "}
-                        TL
+                        {formatPrice(product.price)} TL
                       </p>
                     </div>
 
@@ -449,7 +392,7 @@ export default function HomePage() {
                           emoji: product.emoji,
                         })
                       }
-                      className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 px-4 py-3 text-sm font-black text-white transition hover:from-fuchsia-500 hover:to-purple-600"
+                      className="rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 px-4 py-3 text-sm font-black transition hover:from-fuchsia-500 hover:to-purple-600"
                     >
                       + Sepete Ekle
                     </button>
@@ -473,35 +416,38 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-10">
           <div className="grid gap-5 md:grid-cols-3">
             <div>
-              <div className="text-3xl">📦</div>
+              <div className="text-3xl">▣</div>
+
               <h3 className="mt-3 font-black">
                 Gizli Paketleme
               </h3>
+
               <p className="mt-2 text-sm leading-6 text-gray-500">
-                Siparişleriniz sade ve dikkat çekmeyen
-                paketlerle hazırlanır.
+                Siparişleriniz sade ve dikkat çekmeyen paketlerle hazırlanır.
               </p>
             </div>
 
             <div>
-              <div className="text-3xl">🔐</div>
+              <div className="text-3xl">♢</div>
+
               <h3 className="mt-3 font-black">
                 Güvenli Alışveriş
               </h3>
+
               <p className="mt-2 text-sm leading-6 text-gray-500">
-                Kişisel bilgilerinizin gizliliğine önem
-                veriyoruz.
+                Kişisel bilgilerinizin gizliliğine önem veriyoruz.
               </p>
             </div>
 
             <div>
-              <div className="text-3xl">💗</div>
+              <div className="text-3xl">♥</div>
+
               <h3 className="mt-3 font-black">
                 Kendin Ol
               </h3>
+
               <p className="mt-2 text-sm leading-6 text-gray-500">
-                Yetişkin yaşamına dair seçimlerini
-                özgürce keşfet.
+                Yetişkin yaşamına dair seçimlerini özgürce keşfet.
               </p>
             </div>
           </div>
@@ -513,7 +459,7 @@ export default function HomePage() {
         <div className="fixed bottom-4 left-4 right-4 z-40 sm:left-auto sm:right-6 sm:w-96">
           <Link
             href="/sepet"
-            className="flex items-center justify-between rounded-2xl border border-fuchsia-500/20 bg-[#17131b]/95 px-5 py-4 text-white shadow-2xl shadow-black/50 backdrop-blur transition hover:border-fuchsia-500/40"
+            className="flex items-center justify-between rounded-2xl border border-fuchsia-500/20 bg-[#17131b]/95 px-5 py-4 shadow-2xl shadow-black/50 backdrop-blur transition hover:border-fuchsia-500/40"
           >
             <div>
               <p className="text-sm text-gray-500">
@@ -539,29 +485,24 @@ export default function HomePage() {
       )}
 
       {/* FOOTER */}
-      <footer className="border-t border-white/10 bg-black px-4 py-12 text-white">
+      <footer className="border-t border-white/10 bg-black px-4 py-12">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-10 md:grid-cols-4">
             {/* BRAND */}
             <div className="md:col-span-2">
-              <div className="flex items-center gap-2">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-purple-700">
-                  ♥
-                </div>
-
-                <h2 className="text-2xl font-black">
-                  EKSİK{" "}
-                  <span className="text-fuchsia-500">
-                    GEDİK
-                  </span>
-                </h2>
-              </div>
+              <Link href="/" className="inline-block">
+                <Image
+                  src="/logo.png.png"
+                  alt="Eksik Gedik"
+                  width={210}
+                  height={70}
+                  className="h-12 w-auto object-contain"
+                />
+              </Link>
 
               <p className="mt-4 max-w-md text-sm leading-6 text-gray-500">
-                Yetişkin yaşamına özel ürünler,
-                fantezi giyim ve kişisel bakım
-                seçenekleri. Mahremiyet ve güven
-                bizim için önceliklidir.
+                Yetişkin yaşamına özel ürünler, fantezi giyim ve kişisel bakım
+                seçenekleri. Mahremiyet ve güven bizim için önceliklidir.
               </p>
 
               <div className="mt-5 inline-flex rounded-full border border-fuchsia-500/20 bg-fuchsia-500/5 px-4 py-2 text-xs font-bold text-fuchsia-400">
@@ -622,30 +563,29 @@ export default function HomePage() {
               </h3>
 
               <div className="mt-4 space-y-3 text-sm text-gray-500">
-                {categories.slice(0, 5).map(
-                  (category) => (
-                    <button
-                      key={category.name}
-                      type="button"
-                      onClick={() =>
-                        setSelectedCategory(
-                          category.name
-                        )
-                      }
-                      className="block text-left transition hover:text-fuchsia-400"
-                    >
-                      {category.icon}{" "}
-                      {category.name}
-                    </button>
-                  )
-                )}
+                {categories.slice(0, 5).map((category) => (
+                  <button
+                    key={category.name}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(category.name);
+                      window.scrollTo({
+                        top: 0,
+                        behavior: "smooth",
+                      });
+                    }}
+                    className="block text-left transition hover:text-fuchsia-400"
+                  >
+                    {category.icon} {category.name}
+                  </button>
+                ))}
               </div>
             </div>
           </div>
 
           <div className="mt-10 border-t border-white/10 pt-6 text-xs text-gray-600">
-            © 2026 Eksik Gedik. Tüm hakları saklıdır.
-            18 yaşından küçükler için uygun değildir.
+            © 2026 Eksik Gedik. Tüm hakları saklıdır. 18 yaşından küçükler
+            için uygun değildir.
           </div>
         </div>
       </footer>
