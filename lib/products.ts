@@ -11,72 +11,127 @@ export type Product = {
 export const products: Product[] = [
   {
     id: 1,
-    name: "Süt 1 L",
-    description: "Günlük taze süt",
-    price: 49.9,
-    oldPrice: 59.9,
-    emoji: "🥛",
-    category: "Temel Gıda",
+    name: "Luna Mini Masaj Cihazi",
+    description:
+      "Kompakt tasarimiyla kisisel bakim ve rahatlama icin ideal, sik ve kullanimi kolay masaj cihazi.",
+    price: 699,
+    oldPrice: 849,
+    emoji: "LOVE",
+    category: "Cinsel Saglik",
   },
   {
     id: 2,
-    name: "Beyaz Ekmek",
-    description: "Taze fırın ekmeği",
-    price: 24.9,
-    emoji: "🍞",
-    category: "Fırın & Kahvaltı",
+    name: "Velvet Dantel Babydoll",
+    description:
+      "Zarif dantel detaylari ve sik tasarimiyla ozel anlar icin hazirlanmis kadin fantezi giyim urunu.",
+    price: 899,
+    oldPrice: 1099,
+    emoji: "BLACK",
+    category: "Kadin Fantezi Giyim",
   },
   {
     id: 3,
-    name: "Kola 1 L",
-    description: "Serinletici içecek",
-    price: 54.9,
-    oldPrice: 64.9,
-    emoji: "🥤",
-    category: "İçecek",
+    name: "Couple Love Set",
+    description:
+      "Ciftlerin birlikte kesfedebilecegi ozel urunlerden olusan romantik baslangic seti.",
+    price: 1299,
+    oldPrice: 1499,
+    emoji: "LOVE",
+    category: "Cift Urunleri",
   },
   {
     id: 4,
-    name: "Çikolata",
-    description: "Sütlü çikolata",
-    price: 39.9,
-    emoji: "🍫",
-    category: "Atıştırmalık",
+    name: "Black Edition Erkek Bakim Seti",
+    description:
+      "Kisisel bakim ve ozel yasam icin tasarlanmis sik erkek bakim seti.",
+    price: 799,
+    emoji: "PREMIUM",
+    category: "Erkek Urunleri",
   },
   {
     id: 5,
-    name: "Bulaşık Deterjanı",
-    description: "Güçlü temizlik",
-    price: 89.9,
-    oldPrice: 109.9,
-    emoji: "🧴",
-    category: "Temizlik",
+    name: "Silky Body Oil",
+    description:
+      "Cilt bakim rutininize eslik eden, ipeksi his birakan ozel bakim yagi.",
+    price: 449,
+    oldPrice: 549,
+    emoji: "ROSE",
+    category: "Masaj ve Bakim",
   },
   {
     id: 6,
-    name: "Kedi Maması",
-    description: "Yetişkin kedi maması",
-    price: 129.9,
-    emoji: "🐱",
-    category: "Evcil Hayvan",
+    name: "Midnight Aksesuar Seti",
+    description:
+      "Ozel anlariniza farkli bir dokunus katmak icin hazirlanmis sik aksesuar seti.",
+    price: 599,
+    emoji: "STAR",
+    category: "Aksesuarlar",
+  },
+  {
+    id: 7,
+    name: "Velvet Lace Jartiyer Seti",
+    description:
+      "Dantel dokusu ve zarif detaylariyla tamamlayici kadin fantezi giyim seti.",
+    price: 749,
+    oldPrice: 899,
+    emoji: "ROSE",
+    category: "Kadin Fantezi Giyim",
+  },
+  {
+    id: 8,
+    name: "Premium Wellness Masaj Cihazi",
+    description:
+      "Modern tasarima sahip, kisisel rahatlama ve wellness deneyimi icin gelistirilmis masaj cihazi.",
+    price: 1199,
+    oldPrice: 1399,
+    emoji: "PREMIUM",
+    category: "Cinsel Saglik",
+  },
+  {
+    id: 9,
+    name: "Couple Night Box",
+    description:
+      "Ciftlere ozel hazirlanmis, birlikte keyifli vakit gecirmek icin tasarlanan premium kutu.",
+    price: 1599,
+    emoji: "BLACK",
+    category: "Cift Urunleri",
+  },
+  {
+    id: 10,
+    name: "Gentleman Intimate Care",
+    description:
+      "Erkeklere yonelik kisisel bakim ve wellness urunlerinden olusan ozel bakim paketi.",
+    price: 649,
+    emoji: "PREMIUM",
+    category: "Erkek Urunleri",
+  },
+  {
+    id: 11,
+    name: "Silk Touch Body Lotion",
+    description:
+      "Gunluk bakim icin hafif dokulu, hos kokulu ve yumusak his birakan vucut bakim urunu.",
+    price: 329,
+    emoji: "LOVE",
+    category: "Masaj ve Bakim",
+  },
+  {
+    id: 12,
+    name: "Midnight Gift Box",
+    description:
+      "Ozel gunler ve ciftlere hediye etmek icin hazirlanmis sik yetiskin yasam kutusu.",
+    price: 999,
+    oldPrice: 1199,
+    emoji: "GIFT",
+    category: "Aksesuarlar",
   },
 ];
 
-/*
- * Admin panelinde localStorage'a kaydedilen
- * ürünleri almak için kullanılır.
- *
- * Server tarafında çalışırken varsayılan ürünleri
- * döndürür.
- */
 export function getProducts(): Product[] {
   if (typeof window === "undefined") {
     return products;
   }
 
-  const saved = localStorage.getItem(
-    "eksikgedik_products"
-  );
+  const saved = localStorage.getItem("eksikgedik_products");
 
   if (!saved) {
     return products;
@@ -89,7 +144,7 @@ export function getProducts(): Product[] {
       return products;
     }
 
-    return parsed;
+    return parsed as Product[];
   } catch {
     return products;
   }
